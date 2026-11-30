@@ -1,0 +1,821 @@
+<mxfile host="Electron">
+  <diagram id="uml-class-diagram" name="UML Class Diagram">
+    <mxGraphModel dx="964" dy="2276.34" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1.47" pageWidth="1587" pageHeight="1122" background="#FFFFFF" math="0" shadow="0" adaptiveColors="auto">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="class-User" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="305" width="400" x="64" y="-746.7" as="geometry" />
+        </mxCell>
+        <mxCell id="class-User-title" parent="class-User" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontFamily=Arial;fontColor=#000000;" value="&lt;b&gt;User&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="396" x="2" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="class-User-divider-title" parent="class-User" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="class-User-attrs" parent="class-User" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="- id : string&lt;br&gt;- name : string&lt;br&gt;- email : string&lt;br&gt;- emailVerified : boolean&lt;br&gt;- image : string&lt;br&gt;- role : UserRole&lt;br&gt;- isLocked : boolean&lt;br&gt;- createdAt : Date&lt;br&gt;- updatedAt : Date" vertex="1">
+          <mxGeometry height="144" width="380" x="10" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="class-User-divider-attrs" parent="class-User" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="class-User-methods" parent="class-User" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="+ getStatus() : UserStatus&lt;br&gt;+ createUserAction(previousState : IUserActionState,&lt;br&gt;formData : FormData) : Promise&lt;IUserActionState&gt;&lt;br&gt;+ updateUserAction(previousState : IUserActionState,&lt;br&gt;formData : FormData) : Promise&lt;IUserActionState&gt;&lt;br&gt;+ deleteUserAction(previousState : IUserActionState,&lt;br&gt;formData : FormData) : Promise&lt;IUserActionState&gt;" vertex="1">
+          <mxGeometry height="112" width="380" x="10" y="189" as="geometry" />
+        </mxCell>
+        <mxCell id="class-LearningClass" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="497" width="400" x="64" y="-401.70000000000005" as="geometry" />
+        </mxCell>
+        <mxCell id="class-LearningClass-title" parent="class-LearningClass" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontFamily=Arial;fontColor=#000000;" value="&lt;b&gt;LearningClass&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="396" x="2" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="class-LearningClass-divider-title" parent="class-LearningClass" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="class-LearningClass-attrs" parent="class-LearningClass" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="- id : number&lt;br&gt;- name : string&lt;br&gt;- code : string&lt;br&gt;- minSize : number&lt;br&gt;- maxSize : number&lt;br&gt;- ownerId : string&lt;br&gt;- status : ClassStatus&lt;br&gt;- createdAt : Date&lt;br&gt;- updatedAt : Date" vertex="1">
+          <mxGeometry height="144" width="380" x="10" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="class-LearningClass-divider-attrs" parent="class-LearningClass" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="class-LearningClass-methods" parent="class-LearningClass" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="+ canManageClass(user : ILearningUser) : boolean&lt;br&gt;+ createClassAction(previousState :&lt;br&gt;ILearningActionState, formData : FormData) :&lt;br&gt;Promise&lt;ILearningActionState&gt;&lt;br&gt;+ updateClassAction(previousState :&lt;br&gt;ILearningActionState, formData : FormData) :&lt;br&gt;Promise&lt;ILearningActionState&gt;&lt;br&gt;+ setClassStatusAction(previousState :&lt;br&gt;ILearningActionState, formData : FormData) :&lt;br&gt;Promise&lt;ILearningActionState&gt;&lt;br&gt;+ deleteClassAction(previousState :&lt;br&gt;ILearningActionState, formData : FormData) :&lt;br&gt;Promise&lt;ILearningActionState&gt;&lt;br&gt;+ joinClassAction(previousState :&lt;br&gt;ILearningActionState, formData : FormData) :&lt;br&gt;Promise&lt;ILearningActionState&gt;&lt;br&gt;+ importClassRosterAction(previousState :&lt;br&gt;IImportActionState, formData : FormData) :&lt;br&gt;Promise&lt;IImportActionState&gt;" vertex="1">
+          <mxGeometry height="304" width="380" x="10" y="189" as="geometry" />
+        </mxCell>
+        <mxCell id="class-ClassMember" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="209" width="400" x="64" y="135.29999999999995" as="geometry" />
+        </mxCell>
+        <mxCell id="class-ClassMember-title" parent="class-ClassMember" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontFamily=Arial;fontColor=#000000;" value="&lt;b&gt;ClassMember&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="396" x="2" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="class-ClassMember-divider-title" parent="class-ClassMember" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="class-ClassMember-attrs" parent="class-ClassMember" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="- id : number&lt;br&gt;- classId : number&lt;br&gt;- userId : string&lt;br&gt;- joinMethod : ClassJoinMethod&lt;br&gt;- studentCode : string&lt;br&gt;- createdAt : Date&lt;br&gt;- updatedAt : Date" vertex="1">
+          <mxGeometry height="112" width="380" x="10" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="class-ClassMember-divider-attrs" parent="class-ClassMember" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="class-ClassMember-methods" parent="class-ClassMember" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="+ getStudentClasses(user : ILearningUser) :&lt;br&gt;Promise&lt;ClassMember[]&gt;&lt;br&gt;+ isImported() : boolean" vertex="1">
+          <mxGeometry height="48" width="380" x="10" y="157" as="geometry" />
+        </mxCell>
+        <mxCell id="class-ClassImportJob" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="289" width="400" x="64" y="384.29999999999995" as="geometry" />
+        </mxCell>
+        <mxCell id="class-ClassImportJob-title" parent="class-ClassImportJob" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontFamily=Arial;fontColor=#000000;" value="&lt;b&gt;ClassImportJob&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="396" x="2" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="class-ClassImportJob-divider-title" parent="class-ClassImportJob" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="class-ClassImportJob-attrs" parent="class-ClassImportJob" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="- id : number&lt;br&gt;- classId : number&lt;br&gt;- uploadedBy : string&lt;br&gt;- fileName : string&lt;br&gt;- status : ClassImportStatus&lt;br&gt;- totalRows : number&lt;br&gt;- successRows : number&lt;br&gt;- failedRows : number&lt;br&gt;- errorDetails : IClassImportError[]&lt;br&gt;- finishedAt : Date&lt;br&gt;- createdAt : Date&lt;br&gt;- updatedAt : Date" vertex="1">
+          <mxGeometry height="192" width="380" x="10" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="class-ClassImportJob-divider-attrs" parent="class-ClassImportJob" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="class-ClassImportJob-methods" parent="class-ClassImportJob" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="+ getImportJobSummaries(classId : number) :&lt;br&gt;Promise&lt;IImportJobSummary[]&gt;&lt;br&gt;+ getSummary() : IClassImportSummary" vertex="1">
+          <mxGeometry height="48" width="380" x="10" y="237" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Question" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="401" width="400" x="504" y="-746.7" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Question-title" parent="class-Question" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontFamily=Arial;fontColor=#000000;" value="&lt;b&gt;Question&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="396" x="2" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Question-divider-title" parent="class-Question" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Question-attrs" parent="class-Question" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="- id : number&lt;br&gt;- createdBy : string&lt;br&gt;- type : QuestionType&lt;br&gt;- content : string&lt;br&gt;- allowMultiple : boolean&lt;br&gt;- createdAt : Date&lt;br&gt;- updatedAt : Date" vertex="1">
+          <mxGeometry height="112" width="380" x="10" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Question-divider-attrs" parent="class-Question" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Question-methods" parent="class-Question" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="+ createQuestionAction(previousState :&lt;br&gt;ILearningActionState, formData : FormData) :&lt;br&gt;Promise&lt;ILearningActionState&gt;&lt;br&gt;+ updateQuestionAction(previousState :&lt;br&gt;ILearningActionState, formData : FormData) :&lt;br&gt;Promise&lt;ILearningActionState&gt;&lt;br&gt;+ deleteQuestionAction(previousState :&lt;br&gt;ILearningActionState, formData : FormData) :&lt;br&gt;Promise&lt;ILearningActionState&gt;&lt;br&gt;+ importQuestionsAction(previousState :&lt;br&gt;IQuestionImportActionState, formData : FormData) :&lt;br&gt;Promise&lt;IQuestionImportActionState&gt;&lt;br&gt;+ grade(answer : IStudentAnswerInput) : IQuestionGrade&lt;br&gt;+ parseQuestionRows(rows : string[][]) :&lt;br&gt;IQuestionFileParseResult" vertex="1">
+          <mxGeometry height="240" width="380" x="10" y="157" as="geometry" />
+        </mxCell>
+        <mxCell id="class-QuestionOption" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="177" width="400" x="504" y="-305.70000000000005" as="geometry" />
+        </mxCell>
+        <mxCell id="class-QuestionOption-title" parent="class-QuestionOption" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontFamily=Arial;fontColor=#000000;" value="&lt;b&gt;QuestionOption&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="396" x="2" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="class-QuestionOption-divider-title" parent="class-QuestionOption" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="class-QuestionOption-attrs" parent="class-QuestionOption" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="- id : number&lt;br&gt;- questionId : number&lt;br&gt;- content : string&lt;br&gt;- isCorrect : boolean&lt;br&gt;- position : number&lt;br&gt;- createdAt : Date&lt;br&gt;- updatedAt : Date" vertex="1">
+          <mxGeometry height="112" width="380" x="10" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="class-QuestionOption-divider-attrs" parent="class-QuestionOption" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="class-QuestionOption-methods" parent="class-QuestionOption" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="+ isCorrectOption() : boolean" vertex="1">
+          <mxGeometry height="16" width="380" x="10" y="157" as="geometry" />
+        </mxCell>
+        <mxCell id="class-QuestionAnswerKey" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="177" width="400" x="504" y="-88.70000000000005" as="geometry" />
+        </mxCell>
+        <mxCell id="class-QuestionAnswerKey-title" parent="class-QuestionAnswerKey" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontFamily=Arial;fontColor=#000000;" value="&lt;b&gt;QuestionAnswerKey&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="396" x="2" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="class-QuestionAnswerKey-divider-title" parent="class-QuestionAnswerKey" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="class-QuestionAnswerKey-attrs" parent="class-QuestionAnswerKey" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="- id : number&lt;br&gt;- questionId : number&lt;br&gt;- blankIndex : number&lt;br&gt;- acceptedValue : string&lt;br&gt;- matchMode : AnswerMatchMode&lt;br&gt;- createdAt : Date&lt;br&gt;- updatedAt : Date" vertex="1">
+          <mxGeometry height="112" width="380" x="10" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="class-QuestionAnswerKey-divider-attrs" parent="class-QuestionAnswerKey" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="class-QuestionAnswerKey-methods" parent="class-QuestionAnswerKey" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="+ matches(value : string) : boolean" vertex="1">
+          <mxGeometry height="16" width="380" x="10" y="157" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Exam" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="481" width="400" x="504" y="128.29999999999995" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Exam-title" parent="class-Exam" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontFamily=Arial;fontColor=#000000;" value="&lt;b&gt;Exam&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="396" x="2" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Exam-divider-title" parent="class-Exam" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Exam-attrs" parent="class-Exam" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="- id : number&lt;br&gt;- classId : number&lt;br&gt;- createdBy : string&lt;br&gt;- title : string&lt;br&gt;- description : string&lt;br&gt;- status : ExamStatus&lt;br&gt;- deadline : Date&lt;br&gt;- publishedAt : Date&lt;br&gt;- createdAt : Date&lt;br&gt;- updatedAt : Date" vertex="1">
+          <mxGeometry height="160" width="380" x="10" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Exam-divider-attrs" parent="class-Exam" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Exam-methods" parent="class-Exam" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="+ createExamAction(previousState :&lt;br&gt;ILearningActionState, formData : FormData) :&lt;br&gt;Promise&lt;ILearningActionState&gt;&lt;br&gt;+ updateExamAction(previousState :&lt;br&gt;ILearningActionState, formData : FormData) :&lt;br&gt;Promise&lt;ILearningActionState&gt;&lt;br&gt;+ publishExamAction(previousState :&lt;br&gt;ILearningActionState, formData : FormData) :&lt;br&gt;Promise&lt;ILearningActionState&gt;&lt;br&gt;+ closeExamAction(previousState :&lt;br&gt;ILearningActionState, formData : FormData) :&lt;br&gt;Promise&lt;ILearningActionState&gt;&lt;br&gt;+ deleteExamAction(previousState :&lt;br&gt;ILearningActionState, formData : FormData) :&lt;br&gt;Promise&lt;ILearningActionState&gt;&lt;br&gt;+ getStudentExamDetail(examId : number, user :&lt;br&gt;ILearningUser) : Promise&lt;IStudentExamData&gt;" vertex="1">
+          <mxGeometry height="272" width="380" x="10" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="class-ExamQuestion" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="177" width="400" x="944" y="-746.7" as="geometry" />
+        </mxCell>
+        <mxCell id="class-ExamQuestion-title" parent="class-ExamQuestion" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontFamily=Arial;fontColor=#000000;" value="&lt;b&gt;ExamQuestion&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="396" x="2" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="class-ExamQuestion-divider-title" parent="class-ExamQuestion" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="class-ExamQuestion-attrs" parent="class-ExamQuestion" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="- id : number&lt;br&gt;- examId : number&lt;br&gt;- questionId : number&lt;br&gt;- points : number&lt;br&gt;- position : number&lt;br&gt;- createdAt : Date&lt;br&gt;- updatedAt : Date" vertex="1">
+          <mxGeometry height="112" width="380" x="10" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="class-ExamQuestion-divider-attrs" parent="class-ExamQuestion" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="class-ExamQuestion-methods" parent="class-ExamQuestion" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="+ getPoints() : number" vertex="1">
+          <mxGeometry height="16" width="380" x="10" y="157" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Submission" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="321" width="400" x="944" y="-529.7" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Submission-title" parent="class-Submission" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontFamily=Arial;fontColor=#000000;" value="&lt;b&gt;Submission&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="396" x="2" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Submission-divider-title" parent="class-Submission" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Submission-attrs" parent="class-Submission" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="- id : number&lt;br&gt;- examId : number&lt;br&gt;- studentId : string&lt;br&gt;- status : SubmissionStatus&lt;br&gt;- startedAt : Date&lt;br&gt;- submittedAt : Date&lt;br&gt;- score : number&lt;br&gt;- createdAt : Date&lt;br&gt;- updatedAt : Date" vertex="1">
+          <mxGeometry height="144" width="380" x="10" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Submission-divider-attrs" parent="class-Submission" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Submission-methods" parent="class-Submission" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="+ startSubmissionAction(previousState :&lt;br&gt;ILearningActionState, formData : FormData) :&lt;br&gt;Promise&lt;ILearningActionState&gt;&lt;br&gt;+ saveSubmissionAction(previousState :&lt;br&gt;ILearningActionState, formData : FormData) :&lt;br&gt;Promise&lt;ILearningActionState&gt;&lt;br&gt;+ getStaffSubmissionSummary() :&lt;br&gt;IStaffSubmissionSummary" vertex="1">
+          <mxGeometry height="128" width="380" x="10" y="189" as="geometry" />
+        </mxCell>
+        <mxCell id="class-SubmissionAnswer" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="209" width="400" x="944" y="-168.70000000000005" as="geometry" />
+        </mxCell>
+        <mxCell id="class-SubmissionAnswer-title" parent="class-SubmissionAnswer" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontFamily=Arial;fontColor=#000000;" value="&lt;b&gt;SubmissionAnswer&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="396" x="2" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="class-SubmissionAnswer-divider-title" parent="class-SubmissionAnswer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="class-SubmissionAnswer-attrs" parent="class-SubmissionAnswer" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="- id : number&lt;br&gt;- submissionId : number&lt;br&gt;- examQuestionId : number&lt;br&gt;- textValue : string&lt;br&gt;- blankValues : BlankValues&lt;br&gt;- isCorrect : boolean&lt;br&gt;- score : number&lt;br&gt;- createdAt : Date&lt;br&gt;- updatedAt : Date" vertex="1">
+          <mxGeometry height="144" width="380" x="10" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="class-SubmissionAnswer-divider-attrs" parent="class-SubmissionAnswer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="class-SubmissionAnswer-methods" parent="class-SubmissionAnswer" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="+ getScore() : number" vertex="1">
+          <mxGeometry height="16" width="380" x="10" y="189" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Category" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="225" width="400" x="1384" y="-746.7" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Category-title" parent="class-Category" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontFamily=Arial;fontColor=#000000;" value="&lt;b&gt;Category&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="396" x="2" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Category-divider-title" parent="class-Category" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Category-attrs" parent="class-Category" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="- id : number&lt;br&gt;- name : string&lt;br&gt;- slug : string&lt;br&gt;- description : string&lt;br&gt;- sortOrder : number&lt;br&gt;- createdAt : Date&lt;br&gt;- updatedAt : Date" vertex="1">
+          <mxGeometry height="112" width="380" x="10" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Category-divider-attrs" parent="class-Category" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Category-methods" parent="class-Category" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="+ getCategoryCatalog() :&lt;br&gt;Promise&lt;CategoryCatalogItem[]&gt;&lt;br&gt;+ getCategoryBySlug(slug : string) :&lt;br&gt;Promise&lt;CategoryCatalogItem | undefined&gt;" vertex="1">
+          <mxGeometry height="64" width="380" x="10" y="157" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Algorithm" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="417" width="400" x="1384" y="-481.70000000000005" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Algorithm-title" parent="class-Algorithm" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontFamily=Arial;fontColor=#000000;" value="&lt;b&gt;Algorithm&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="396" x="2" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Algorithm-divider-title" parent="class-Algorithm" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Algorithm-attrs" parent="class-Algorithm" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="- id : number&lt;br&gt;- categoryId : number&lt;br&gt;- key : string&lt;br&gt;- name : string&lt;br&gt;- slug : string&lt;br&gt;- description : string&lt;br&gt;- timeComplexity : string&lt;br&gt;- spaceComplexity : string&lt;br&gt;- createdAt : Date&lt;br&gt;- updatedAt : Date" vertex="1">
+          <mxGeometry height="160" width="380" x="10" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Algorithm-divider-attrs" parent="class-Algorithm" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Algorithm-methods" parent="class-Algorithm" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="+ createAlgorithmAction(previousState :&lt;br&gt;ILearningActionState, formData : FormData) :&lt;br&gt;Promise&lt;ILearningActionState&gt;&lt;br&gt;+ deleteAlgorithmAction(previousState :&lt;br&gt;ILearningActionState, formData : FormData) :&lt;br&gt;Promise&lt;ILearningActionState&gt;&lt;br&gt;+ getAlgorithmCatalog() :&lt;br&gt;Promise&lt;AlgorithmCatalogItem[]&gt;&lt;br&gt;+ getAlgorithmBySlug(categorySlug : string,&lt;br&gt;algorithmSlug : string) : Promise&lt;AlgorithmCatalogItem&lt;br&gt;| undefined&gt;&lt;br&gt;+ findVisualizer(key : string) :&lt;br&gt;ComponentType&lt;IAlgorithmCodeContent&gt; | undefined" vertex="1">
+          <mxGeometry height="208" width="380" x="10" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="class-AlgorithmComplexity" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="225" width="400" x="1384" y="-24.700000000000045" as="geometry" />
+        </mxCell>
+        <mxCell id="class-AlgorithmComplexity-title" parent="class-AlgorithmComplexity" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontFamily=Arial;fontColor=#000000;" value="&lt;b&gt;AlgorithmComplexity&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="396" x="2" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="class-AlgorithmComplexity-divider-title" parent="class-AlgorithmComplexity" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="class-AlgorithmComplexity-attrs" parent="class-AlgorithmComplexity" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="- id : number&lt;br&gt;- algorithmId : number&lt;br&gt;- bestTime : string&lt;br&gt;- averageTime : string&lt;br&gt;- worstTime : string&lt;br&gt;- space : string&lt;br&gt;- isStable : boolean&lt;br&gt;- requiresSorted : boolean&lt;br&gt;- createdAt : Date&lt;br&gt;- updatedAt : Date" vertex="1">
+          <mxGeometry height="160" width="380" x="10" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="class-AlgorithmComplexity-divider-attrs" parent="class-AlgorithmComplexity" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="class-AlgorithmComplexity-methods" parent="class-AlgorithmComplexity" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="+ isStableSort() : boolean" vertex="1">
+          <mxGeometry height="16" width="380" x="10" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="class-AlgorithmSourceCode" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="177" width="400" x="1384" y="240.29999999999995" as="geometry" />
+        </mxCell>
+        <mxCell id="class-AlgorithmSourceCode-title" parent="class-AlgorithmSourceCode" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontFamily=Arial;fontColor=#000000;" value="&lt;b&gt;AlgorithmSourceCode&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="396" x="2" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="class-AlgorithmSourceCode-divider-title" parent="class-AlgorithmSourceCode" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="class-AlgorithmSourceCode-attrs" parent="class-AlgorithmSourceCode" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="- id : number&lt;br&gt;- algorithmId : number&lt;br&gt;- kind : CodeSnippetKind&lt;br&gt;- language : string&lt;br&gt;- lines : string[]&lt;br&gt;- createdAt : Date&lt;br&gt;- updatedAt : Date" vertex="1">
+          <mxGeometry height="112" width="380" x="10" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="class-AlgorithmSourceCode-divider-attrs" parent="class-AlgorithmSourceCode" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="class-AlgorithmSourceCode-methods" parent="class-AlgorithmSourceCode" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="+ getCode() : string" vertex="1">
+          <mxGeometry height="16" width="380" x="10" y="157" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Run" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="177" width="400" x="944" y="80.29999999999995" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Run-title" parent="class-Run" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontFamily=Arial;fontColor=#000000;" value="&lt;b&gt;Run&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="396" x="2" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Run-divider-title" parent="class-Run" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Run-attrs" parent="class-Run" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="- id : number&lt;br&gt;- algorithmId : number&lt;br&gt;- input : number[]&lt;br&gt;- inputSize : number&lt;br&gt;- stepCount : number&lt;br&gt;- durationMs : number&lt;br&gt;- createdAt : Date" vertex="1">
+          <mxGeometry height="112" width="380" x="10" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Run-divider-attrs" parent="class-Run" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Run-methods" parent="class-Run" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="+ getStepCount() : number" vertex="1">
+          <mxGeometry height="16" width="380" x="10" y="157" as="geometry" />
+        </mxCell>
+        <mxCell id="class-IAlgorithmDefinition" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="113" width="400" x="1824" y="-746.7" as="geometry" />
+        </mxCell>
+        <mxCell id="class-IAlgorithmDefinition-title" parent="class-IAlgorithmDefinition" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontFamily=Arial;fontColor=#000000;" value="&lt;font style=&quot;font-size:10px&quot;&gt;«interface»&lt;/font&gt;&lt;br&gt;&lt;b&gt;IAlgorithmDefinition&amp;lt;TInput, TResult, TKey&amp;gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="62" width="396" x="2" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="class-IAlgorithmDefinition-divider-title" parent="class-IAlgorithmDefinition" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="class-IAlgorithmDefinition-attrs" parent="class-IAlgorithmDefinition" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="- metadata : IAlgorithmMetadata&lt;TKey&gt;" vertex="1">
+          <mxGeometry height="16" width="380" x="10" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="class-IAlgorithmDefinition-divider-attrs" parent="class-IAlgorithmDefinition" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="class-IAlgorithmDefinition-methods" parent="class-IAlgorithmDefinition" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="+ execute(input : TInput) : TResult" vertex="1">
+          <mxGeometry height="16" width="380" x="10" y="93" as="geometry" />
+        </mxCell>
+        <mxCell id="class-IAlgorithmRegistry" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="141" width="400" x="1824" y="-593.7" as="geometry" />
+        </mxCell>
+        <mxCell id="class-IAlgorithmRegistry-title" parent="class-IAlgorithmRegistry" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontFamily=Arial;fontColor=#000000;" value="&lt;font style=&quot;font-size:10px&quot;&gt;«interface»&lt;/font&gt;&lt;br&gt;&lt;b&gt;IAlgorithmRegistry&amp;lt;TDefinition&amp;gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="44" width="396" x="2" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="class-IAlgorithmRegistry-divider-title" parent="class-IAlgorithmRegistry" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="class-IAlgorithmRegistry-divider-attrs" parent="class-IAlgorithmRegistry" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="class-IAlgorithmRegistry-methods" parent="class-IAlgorithmRegistry" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="+ getAlgorithm(key : string) : TDefinition&lt;br&gt;+ findAlgorithm(key : string) : TDefinition |&lt;br&gt;undefined&lt;br&gt;+ listAlgorithmInfo() : IAlgorithmMetadata[]" vertex="1">
+          <mxGeometry height="64" width="380" x="10" y="73" as="geometry" />
+        </mxCell>
+        <mxCell id="class-AlgorithmRegistry" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="145" width="400" x="1824" y="-412.70000000000005" as="geometry" />
+        </mxCell>
+        <mxCell id="class-AlgorithmRegistry-title" parent="class-AlgorithmRegistry" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontFamily=Arial;fontColor=#000000;" value="&lt;b&gt;AlgorithmRegistry&amp;lt;TDefinition&amp;gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="396" x="2" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="class-AlgorithmRegistry-divider-title" parent="class-AlgorithmRegistry" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="class-AlgorithmRegistry-attrs" parent="class-AlgorithmRegistry" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="- byKey : Map&lt;string, TDefinition&gt;&lt;br&gt;- metadataList : IAlgorithmMetadata[]" vertex="1">
+          <mxGeometry height="32" width="380" x="10" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="class-AlgorithmRegistry-divider-attrs" parent="class-AlgorithmRegistry" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="class-AlgorithmRegistry-methods" parent="class-AlgorithmRegistry" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="+ getAlgorithm(key : string) : TDefinition&lt;br&gt;+ findAlgorithm(key : string) : TDefinition |&lt;br&gt;undefined&lt;br&gt;+ listAlgorithmInfo() : IAlgorithmMetadata[]" vertex="1">
+          <mxGeometry height="64" width="380" x="10" y="77" as="geometry" />
+        </mxCell>
+        <mxCell id="class-IExecutionResult" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="159" width="400" x="1824" y="-227.70000000000005" as="geometry" />
+        </mxCell>
+        <mxCell id="class-IExecutionResult-title" parent="class-IExecutionResult" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontFamily=Arial;fontColor=#000000;" value="&lt;font style=&quot;font-size:10px&quot;&gt;«interface»&lt;/font&gt;&lt;br&gt;&lt;b&gt;IExecutionResult&amp;lt;TOutput, TEvent, TMetrics&amp;gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="62" width="396" x="2" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="class-IExecutionResult-divider-title" parent="class-IExecutionResult" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="class-IExecutionResult-attrs" parent="class-IExecutionResult" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="- metadata : IAlgorithmMetadata&lt;br&gt;- output : TOutput&lt;br&gt;- events : readonly TEvent[]&lt;br&gt;- metrics : TMetrics" vertex="1">
+          <mxGeometry height="64" width="380" x="10" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="class-IExecutionResult-divider-attrs" parent="class-IExecutionResult" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="class-IExecutionEvent" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="125" width="400" x="1824" y="-28.700000000000045" as="geometry" />
+        </mxCell>
+        <mxCell id="class-IExecutionEvent-title" parent="class-IExecutionEvent" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontFamily=Arial;fontColor=#000000;" value="&lt;font style=&quot;font-size:10px&quot;&gt;«interface»&lt;/font&gt;&lt;br&gt;&lt;b&gt;IExecutionEvent&amp;lt;TPayload, TState&amp;gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="44" width="396" x="2" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="class-IExecutionEvent-divider-title" parent="class-IExecutionEvent" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="class-IExecutionEvent-attrs" parent="class-IExecutionEvent" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="- description : string&lt;br&gt;- payload : TPayload&lt;br&gt;- state : TState" vertex="1">
+          <mxGeometry height="48" width="380" x="10" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="class-IExecutionEvent-divider-attrs" parent="class-IExecutionEvent" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="class-PlaybackState" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="257" width="400" x="1824" y="136.29999999999995" as="geometry" />
+        </mxCell>
+        <mxCell id="class-PlaybackState-title" parent="class-PlaybackState" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontFamily=Arial;fontColor=#000000;" value="&lt;b&gt;PlaybackState&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="396" x="2" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="class-PlaybackState-divider-title" parent="class-PlaybackState" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="class-PlaybackState-attrs" parent="class-PlaybackState" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="- index : number&lt;br&gt;- totalEvents : number&lt;br&gt;- status : PlaybackStatus&lt;br&gt;- speed : PlaybackSpeed" vertex="1">
+          <mxGeometry height="64" width="380" x="10" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="class-PlaybackState-divider-attrs" parent="class-PlaybackState" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="class-PlaybackState-methods" parent="class-PlaybackState" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="+ play() : PlaybackState&lt;br&gt;+ pause() : PlaybackState&lt;br&gt;+ stepForward() : PlaybackState&lt;br&gt;+ stepBack() : PlaybackState&lt;br&gt;+ seek(index : number) : PlaybackState&lt;br&gt;+ tick() : PlaybackState&lt;br&gt;+ setSpeed(speed : PlaybackSpeed) : PlaybackState&lt;br&gt;+ isAtEnd() : boolean&lt;br&gt;+ getStepInterval() : number" vertex="1">
+          <mxGeometry height="144" width="380" x="10" y="109" as="geometry" />
+        </mxCell>
+        <mxCell id="class-StepTimeline" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="161" width="400" x="1824" y="433.29999999999995" as="geometry" />
+        </mxCell>
+        <mxCell id="class-StepTimeline-title" parent="class-StepTimeline" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontFamily=Arial;fontColor=#000000;" value="&lt;b&gt;StepTimeline&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="396" x="2" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="class-StepTimeline-divider-title" parent="class-StepTimeline" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="class-StepTimeline-attrs" parent="class-StepTimeline" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="- events : IExecutionEvent[]&lt;br&gt;- counts : PayloadTypeCounts[]" vertex="1">
+          <mxGeometry height="32" width="380" x="10" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="class-StepTimeline-divider-attrs" parent="class-StepTimeline" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="400" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="class-StepTimeline-methods" parent="class-StepTimeline" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12.5;fontFamily=Arial;fontColor=#000000;" value="+ getStepCount(eventCount : number) : number&lt;br&gt;+ getEventIndex(stepIndex : number) : number&lt;br&gt;+ isReadyStep(stepIndex : number) : boolean&lt;br&gt;+ countPayloadTypes(events : IExecutionEvent[], types&lt;br&gt;: string[]) : PayloadTypeCounts[]" vertex="1">
+          <mxGeometry height="80" width="380" x="10" y="77" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" edge="1" parent="1" source="class-User" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=11;fontColor=#000000;startArrow=none;endArrow=none;" target="class-LearningClass" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1-source-mult" connectable="0" parent="edge-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.16" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-1-target-mult" connectable="0" parent="edge-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.84" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2" edge="1" parent="1" source="class-LearningClass" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=11;fontColor=#000000;startArrow=diamond;startFill=1;startSize=12;endArrow=none;exitX=0.456;exitY=0.998;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.474;entryY=0.001;entryDx=0;entryDy=0;entryPerimeter=0;" target="class-ClassMember" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="246.97" y="97.76" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2-source-mult" connectable="0" parent="edge-2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.16" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2-target-mult" connectable="0" parent="edge-2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.845" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" edge="1" parent="1" source="class-User" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=11;fontColor=#000000;startArrow=none;endArrow=none;exitX=1;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=1;entryPerimeter=1;exitPerimeter=1;entryPerimeter=1;" target="class-ClassMember" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="484" y="-594.2" />
+              <mxPoint x="484" y="239.79999999999995" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3-source-mult" connectable="0" parent="edge-3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.16" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3-target-mult" connectable="0" parent="edge-3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.84" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-4" edge="1" parent="1" source="class-LearningClass" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=11;fontColor=#000000;startArrow=diamond;startFill=1;startSize=12;endArrow=none;exitX=0;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" target="class-ClassImportJob" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="24" y="-153.20000000000005" />
+              <mxPoint x="24" y="528.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-4-source-mult" connectable="0" parent="edge-4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.16" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-4-target-mult" connectable="0" parent="edge-4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.84" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-5" edge="1" parent="1" source="class-Question" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=11;fontColor=#000000;startArrow=diamond;startFill=1;startSize=12;endArrow=none;" target="class-QuestionOption" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-5-source-mult" connectable="0" parent="edge-5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.16" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-5-target-mult" connectable="0" parent="edge-5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.84" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-6" edge="1" parent="1" source="class-Question" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=11;fontColor=#000000;startArrow=diamond;startFill=1;startSize=12;endArrow=none;exitX=1;exitY=0.9;entryX=1;entryY=0.5;exitPerimeter=1;entryPerimeter=1;exitPerimeter=1;entryPerimeter=1;" target="class-QuestionAnswerKey" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="924" y="-385.80000000000007" />
+              <mxPoint x="924" y="-0.20000000000004547" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-6-source-mult" connectable="0" parent="edge-6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.16" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-6-target-mult" connectable="0" parent="edge-6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.84" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-7" edge="1" parent="1" source="class-Question" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=11;fontColor=#000000;startArrow=none;endArrow=none;" target="class-ExamQuestion" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="914.3" y="-546.2" />
+              <mxPoint x="914.3" y="-658.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-7-source-mult" connectable="0" parent="edge-7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.16" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-7-target-mult" connectable="0" parent="edge-7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.8421" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-8" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=11;fontColor=#000000;startArrow=diamond;startFill=1;startSize=12;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" value="">
+          <mxGeometry relative="1" x="0.036" as="geometry">
+            <Array as="points">
+              <mxPoint x="709" y="683" />
+              <mxPoint x="2309" y="683" />
+              <mxPoint x="2309" y="-770.7" />
+              <mxPoint x="1149" y="-770.7" />
+            </Array>
+            <mxPoint x="709" y="605.3" as="sourcePoint" />
+            <mxPoint x="1149" y="-750.7" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-8-source-mult" connectable="0" parent="edge-8" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.1901" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-8-target-mult" connectable="0" parent="edge-8" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.846" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-9" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=11;fontColor=#000000;startArrow=none;endArrow=none;entryX=0.421;entryY=1.002;entryPerimeter=0;entryDx=0;entryDy=0;exitX=0.538;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry relative="1" x="0.031" as="geometry">
+            <Array as="points">
+              <mxPoint x="277.2" y="110.3" />
+              <mxPoint x="275.9" y="110.3" />
+              <mxPoint x="275.9" y="109.1" />
+              <mxPoint x="474.9" y="109.1" />
+              <mxPoint x="474.9" y="634.3" />
+              <mxPoint x="670.4" y="634.3" />
+            </Array>
+            <mxPoint x="277.2" y="95.29999999999995" as="sourcePoint" />
+            <mxPoint x="670.4000000000001" y="610.262" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-9-source-mult" connectable="0" parent="edge-9" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.19" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-9-target-mult" connectable="0" parent="edge-9" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.8643" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-10" edge="1" parent="1" source="class-Exam" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=11;fontColor=#000000;startArrow=none;endArrow=none;exitPerimeter=1;entryPerimeter=1;" target="class-Submission" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1286.2" y="368.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-10-source-mult" connectable="0" parent="edge-10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.16" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-10-target-mult" connectable="0" parent="edge-10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.84" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-11" edge="1" parent="1" source="class-Submission" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=11;fontColor=#000000;startArrow=diamond;startFill=1;startSize=12;endArrow=none;" target="class-SubmissionAnswer" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-11-source-mult" connectable="0" parent="edge-11" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.16" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-11-target-mult" connectable="0" parent="edge-11" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.84" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-12" edge="1" parent="1" source="class-ExamQuestion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=11;fontColor=#000000;startArrow=none;endArrow=none;exitX=0.5;exitY=1;entryX=1;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" target="class-SubmissionAnswer" value="">
+          <mxGeometry relative="1" x="0.0007" as="geometry">
+            <Array as="points">
+              <mxPoint x="1144" y="-553.2" />
+              <mxPoint x="1364" y="-553.2" />
+              <mxPoint x="1364" y="-64.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-12-source-mult" connectable="0" parent="edge-12" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.159" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-12-target-mult" connectable="0" parent="edge-12" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.8404" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-13" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=11;fontColor=#000000;startArrow=none;endArrow=none;exitX=0.5;exitY=0;entryX=0;entryY=0.29;exitPerimeter=1;entryPerimeter=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="280" y="-787.0400000000001" />
+              <mxPoint x="925" y="-787.0400000000001" />
+              <mxPoint x="925" y="-437.04" />
+            </Array>
+            <mxPoint x="280" y="-747.0400000000001" as="sourcePoint" />
+            <mxPoint x="960" y="-436.9499999999999" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-13-source-mult" connectable="0" parent="edge-13" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.16" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-13-target-mult" connectable="0" parent="edge-13" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.84" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-14" edge="1" parent="1" source="class-Category" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=11;fontColor=#000000;startArrow=none;endArrow=none;" target="class-Algorithm" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-14-source-mult" connectable="0" parent="edge-14" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.16" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-14-target-mult" connectable="0" parent="edge-14" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.84" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-15" edge="1" parent="1" source="class-Algorithm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=11;fontColor=#000000;startArrow=diamond;startFill=1;startSize=12;endArrow=none;" target="class-AlgorithmComplexity" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-15-source-mult" connectable="0" parent="edge-15" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.16" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-15-target-mult" connectable="0" parent="edge-15" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="0.84" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-16" edge="1" parent="1" source="class-Algorithm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=11;fontColor=#000000;startArrow=diamond;startFill=1;startSize=12;endArrow=none;exitX=1;exitY=0.9;entryX=1;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" target="class-AlgorithmSourceCode" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1804" y="-106.40000000000009" />
+              <mxPoint x="1804" y="328.79999999999995" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-16-source-mult" connectable="0" parent="edge-16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.16" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-16-target-mult" connectable="0" parent="edge-16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.84" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-17" edge="1" parent="1" source="class-Algorithm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=11;fontColor=#000000;startArrow=diamond;startFill=1;startSize=12;endArrow=none;" target="class-Run" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1222.9" y="-187.1" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-17-source-mult" connectable="0" parent="edge-17" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.16" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-17-target-mult" connectable="0" parent="edge-17" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.8162" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-18" edge="1" parent="1" source="class-Algorithm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=11;fontColor=#000000;dashed=1;endArrow=open;endFill=0;startArrow=none;" target="class-IAlgorithmRegistry" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1794.9" y="-273.2" />
+              <mxPoint x="1794.9" y="-523.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-18-source-mult" connectable="0" parent="edge-18" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.16" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-18-target-mult" connectable="0" parent="edge-18" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.84" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-19" edge="1" parent="1" source="class-AlgorithmRegistry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=11;fontColor=#000000;dashed=1;endArrow=block;endFill=0;startArrow=none;" target="class-IAlgorithmRegistry" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-20" edge="1" parent="1" source="class-AlgorithmRegistry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=11;fontColor=#000000;startArrow=diamond;startFill=0;startSize=12;endArrow=none;exitX=1;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" target="class-IAlgorithmDefinition" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2284" y="-340.20000000000005" />
+              <mxPoint x="2284" y="-690.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-20-source-mult" connectable="0" parent="edge-20" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.16" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-20-target-mult" connectable="0" parent="edge-20" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.84" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-21" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=11;fontColor=#000000;dashed=1;endArrow=open;endFill=0;startArrow=none;exitX=0;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1809" y="-688" />
+              <mxPoint x="1809" y="-146.00000000000006" />
+            </Array>
+            <mxPoint x="1829" y="-688" as="sourcePoint" />
+            <mxPoint x="1829" y="-145.99999999999983" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-21-source-mult" connectable="0" parent="edge-21" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.16" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-21-target-mult" connectable="0" parent="edge-21" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.84" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-22" edge="1" parent="1" source="class-IExecutionResult" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=11;fontColor=#000000;startArrow=diamond;startFill=1;startSize=12;endArrow=none;" target="class-IExecutionEvent" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-22-source-mult" connectable="0" parent="edge-22" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.16" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-22-target-mult" connectable="0" parent="edge-22" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.84" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-23" edge="1" parent="1" source="class-PlaybackState" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=11;fontColor=#000000;dashed=1;endArrow=open;endFill=0;startArrow=none;" target="class-IExecutionEvent" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-23-source-mult" connectable="0" parent="edge-23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.16" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-23-target-mult" connectable="0" parent="edge-23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.84" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-24" edge="1" parent="1" source="class-StepTimeline" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=11;fontColor=#000000;dashed=1;endArrow=open;endFill=0;startArrow=none;exitX=1;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" target="class-IExecutionEvent" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2264" y="513.8" />
+              <mxPoint x="2264" y="33.799999999999955" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-24-source-mult" connectable="0" parent="edge-24" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.16" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-24-target-mult" connectable="0" parent="edge-24" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.84" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-25" edge="1" parent="1" source="class-PlaybackState" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Arial;fontSize=11;fontColor=#000000;startArrow=none;endArrow=none;" target="class-StepTimeline" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-25-source-mult" connectable="0" parent="edge-25" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.16" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-25-target-mult" connectable="0" parent="edge-25" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Arial;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.84" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

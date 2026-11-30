@@ -132,3 +132,36 @@ export async function createAlgorithmAction(
   updateTag("catalog");
   return { success: algorithmId ? "Đã lưu thay đổi." : "Đã thêm thuật toán." };
 }
+
+export async function deleteAlgorithmAction(
+  _previousState: ILearningActionState,
+  formData: FormData,
+): Promise<ILearningActionState> {
+  await requireAdminUser();
+
+  const algorithmId = Number(getText(formData, "algorithmId"));
+  if (!Number.isSafeInteger(algorithmId) || algorithmId < 1) {
+    return { error: "Thuật toán không hợp lệ." };
+  }
+
+  try {
+    const deleted = await db
+      .delete(algorithmsTable)
+      .where(eq(algorithmsTable.id, algorithmId))
+      .returning({ id: algorithmsTable.id });
+
+    if (deleted.length === 0) {
+      return { error: "Không tìm thấy thuật toán." };
+    }
+  } catch (error) {
+    return {
+      error:
+        error instanceof Error
+          ? error.message
+          : "Có lỗi xảy ra, vui lòng thử lại.",
+    };
+  }
+
+  updateTag("catalog");
+  return { success: "Đã xoá thuật toán." };
+}

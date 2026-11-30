@@ -31,7 +31,8 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
 type LoginFormViewProps = Pick<PageProps<"/login">, "searchParams">;
 
 async function LoginFormView({ searchParams }: LoginFormViewProps) {
-  const callbackUrl = (await searchParams).callbackUrl;
+  const params = await searchParams;
+  const callbackUrl = params.callbackUrl ?? params.next;
   const callbackValue = Array.isArray(callbackUrl)
     ? callbackUrl.at(0)
     : callbackUrl;

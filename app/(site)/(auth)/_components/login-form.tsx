@@ -5,7 +5,7 @@ import { type FormEvent, useLayoutEffect, useRef, useState } from "react";
 import { getAuthErrorMessage } from "@/features/auth/error-messages";
 import {
   FORGOT_PASSWORD_PATH,
-  getSafeCallbackUrl,
+  getPostLoginPath,
   getVerifyEmailHref,
 } from "@/features/auth/routes";
 import { authClient } from "@/lib/auth-client";
@@ -23,7 +23,6 @@ export function LoginForm({ callbackUrl }: LoginFormProps) {
   const router = useRouter();
   const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<string | undefined>(undefined);
-  const afterSignInPath = getSafeCallbackUrl(callbackUrl);
   const formRef = useRef<HTMLFormElement>(null);
 
   useLayoutEffect(() => {
@@ -44,7 +43,8 @@ export function LoginForm({ callbackUrl }: LoginFormProps) {
     setError(undefined);
     const result = await authClient.signIn.email({ email, password });
     if (!result.error) {
-      router.push(afterSignInPath);
+      const role = (result.data?.user as { role?: string } | undefined)?.role;
+      router.push(getPostLoginPath(callbackUrl, role));
       return;
     }
 

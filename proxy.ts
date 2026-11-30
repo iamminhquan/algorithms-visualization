@@ -1,6 +1,7 @@
 import { getSessionCookie } from "better-auth/cookies";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
+import { getSafeCallbackUrl, LOGIN_PATH } from "@/features/auth/routes";
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -8,8 +9,8 @@ export function proxy(request: NextRequest) {
 
   if (pathname.startsWith("/admin")) {
     if (!sessionCookie) {
-      const loginUrl = new URL("/login", request.url);
-      loginUrl.searchParams.set("next", pathname);
+      const loginUrl = new URL(LOGIN_PATH, request.url);
+      loginUrl.searchParams.set("callbackUrl", pathname);
       return NextResponse.redirect(loginUrl);
     }
 
@@ -18,9 +19,11 @@ export function proxy(request: NextRequest) {
 
   if (pathname === "/login") {
     if (sessionCookie) {
-      const next = request.nextUrl.searchParams.get("next");
-      const destination =
-        next?.startsWith("/") && !next.startsWith("//") ? next : "/";
+      const callbackUrl =
+        request.nextUrl.searchParams.get("callbackUrl") ??
+        request.nextUrl.searchParams.get("next") ??
+        undefined;
+      const destination = getSafeCallbackUrl(callbackUrl);
       return NextResponse.redirect(new URL(destination, request.url));
     }
 
