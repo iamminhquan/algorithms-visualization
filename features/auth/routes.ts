@@ -5,16 +5,35 @@ export const FORGOT_PASSWORD_PATH = "/forgot-password";
 export const RESET_PASSWORD_PATH = "/reset-password";
 export const PROFILE_PATH = "/profile";
 export const AFTER_SIGN_IN_PATH = "/";
+export const ADMIN_PATH = "/admin";
 
-export function getSafeCallbackUrl(value: string | undefined): string {
-  if (
-    value?.startsWith("/") &&
+const STAFF_ROLES: ReadonlySet<string> = new Set(["admin", "teacher"]);
+
+export function isSafeCallbackUrl(value: string | undefined): value is string {
+  return (
+    value?.startsWith("/") === true &&
     !value.startsWith("//") &&
     !value.startsWith("/\\")
-  ) {
-    return value;
-  }
-  return AFTER_SIGN_IN_PATH;
+  );
+}
+
+export function getSafeCallbackUrl(value: string | undefined): string {
+  return isSafeCallbackUrl(value) ? value : AFTER_SIGN_IN_PATH;
+}
+
+export function getHomePathForRole(role: string | undefined): string {
+  return role !== undefined && STAFF_ROLES.has(role)
+    ? ADMIN_PATH
+    : AFTER_SIGN_IN_PATH;
+}
+
+export function getPostLoginPath(
+  callbackUrl: string | undefined,
+  role: string | undefined,
+): string {
+  return isSafeCallbackUrl(callbackUrl)
+    ? callbackUrl
+    : getHomePathForRole(role);
 }
 
 export function getLoginHref(callbackUrl: string): string {
