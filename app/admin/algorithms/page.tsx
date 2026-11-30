@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { getButtonClassName } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
+import { deleteAlgorithmAction } from "@/features/catalog/algorithm-actions";
 import { AlgorithmIcon } from "@/features/catalog/components/algorithm-icon";
 import {
   getAlgorithmCatalog,
@@ -18,7 +19,6 @@ import {
   ADMIN_ROUTES,
   getAdminAlgorithmHref,
 } from "../_components/admin-routes";
-import { ConfirmDeleteDialog } from "../_components/confirm-delete-dialog";
 import {
   DataTable,
   type ITableColumn,
@@ -27,6 +27,7 @@ import {
 } from "../_components/data-table";
 import { PageHeader } from "../_components/page-header";
 import { RowActions } from "../_components/row-actions";
+import { DeleteAlgorithmDialog } from "./_components/delete-algorithm-dialog";
 
 export const metadata: Metadata = {
   title: "Thuật toán",
@@ -152,9 +153,10 @@ async function AdminAlgorithmsContent() {
                 >
                   <Pencil aria-hidden="true" />
                 </Link>
-                <ConfirmDeleteDialog
-                  entityLabel="thuật toán"
-                  itemName={algorithm.name}
+                <DeleteAlgorithmDialog
+                  action={deleteAlgorithmAction}
+                  algorithmId={algorithm.id}
+                  algorithmName={algorithm.name}
                 />
               </RowActions>
             </td>
