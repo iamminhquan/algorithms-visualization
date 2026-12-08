@@ -2,26 +2,17 @@ import type { AnswerMatchMode, QuestionType } from "@/db/schema";
 import type { IQuestionImportError } from "./types";
 import { extractBlankIndexes, normalizeHeader } from "./validation";
 
-/**
- * Các hàm trong file này là TypeScript thuần: dùng chung cho form nhập tay, action import
- * file Excel/CSV và script seed, nên không import React, `db` hay `server-only`.
- */
-
-/** Một lựa chọn trắc nghiệm đã chuẩn hoá. */
 export interface IParsedOption {
   readonly content: string;
   readonly isCorrect: boolean;
 }
 
-/** Một đáp án chấp nhận của câu điền khuyết hoặc câu trả lời cuối cùng. */
 export interface IParsedAnswerKey {
   readonly blankIndex: number;
   readonly acceptedValue: string;
 }
 
-/** Một câu hỏi đã chuẩn hoá, sẵn sàng ghi vào cơ sở dữ liệu. */
 export interface IParsedQuestion {
-  /** Số dòng trong file (dòng tiêu đề là 1) để báo lỗi cho người dùng. */
   readonly row: number;
   readonly type: QuestionType;
   readonly content: string;
@@ -29,7 +20,6 @@ export interface IParsedQuestion {
   readonly matchMode: AnswerMatchMode;
   readonly options: readonly IParsedOption[];
   readonly answerKeys: readonly IParsedAnswerKey[];
-  /** Điểm đi kèm trong file; chỉ dùng khi import thẳng vào một bài kiểm tra. */
   readonly points: number;
 }
 
@@ -105,12 +95,6 @@ export function parseMatchMode(value: string): AnswerMatchMode {
   return MATCH_MODE_ALIASES.get(normalizeHeader(value)) ?? "exact";
 }
 
-/**
- * Kiểm tra câu hỏi đã chuẩn hoá. Dùng chung cho form nhập tay và file import để hai đường
- * vào luôn có cùng quy tắc.
- *
- * @returns Thông báo lỗi bằng tiếng Việt, hoặc `null` nếu hợp lệ.
- */
 export function validateQuestionInput(
   type: QuestionType,
   content: string,
