@@ -2,17 +2,12 @@ import type { AnyAlgorithmDefinition, IAlgorithmMetadata } from "./types";
 
 /**
  * Union các key literal của những thuật toán trong `TDefinition`.
- *
- * @template TDefinition Union các thuật toán đã đăng ký.
  */
 type AlgorithmKey<TDefinition extends AnyAlgorithmDefinition> =
   TDefinition["metadata"]["key"];
 
 /**
  * Lấy ra đúng thuật toán có key `TKey` từ union `TDefinition`.
- *
- * @template TDefinition Union các thuật toán đã đăng ký.
- * @template TKey Key cần tìm.
  */
 type DefinitionByKey<
   TDefinition extends AnyAlgorithmDefinition,
