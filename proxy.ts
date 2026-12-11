@@ -1,7 +1,11 @@
 import { getSessionCookie } from "better-auth/cookies";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
-import { getSafeCallbackUrl, LOGIN_PATH } from "@/features/auth/routes";
+import {
+  getSafeCallbackUrl,
+  LOGIN_PATH,
+  REGISTER_PATH,
+} from "@/features/auth/routes";
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -17,7 +21,7 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  if (pathname === "/login") {
+  if (pathname === LOGIN_PATH || pathname === REGISTER_PATH) {
     if (sessionCookie) {
       const callbackUrl =
         request.nextUrl.searchParams.get("callbackUrl") ??
@@ -34,5 +38,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/login"],
+  matcher: ["/admin/:path*", "/login", "/register"],
 };
